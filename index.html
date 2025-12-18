@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sistem Informasi Geografis Desa Mindahan Kidul - Pemetaan wilayah berbasis web">
+    <title>SIG Desa Mindahan Kidul</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" 
+          integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" 
+          crossorigin=""/>
+    
+    <!-- Feather Icons -->
+    <script src="https://unpkg.com/feather-icons"></script>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <i data-feather="map-pin" class="brand-icon"></i>
+                <span class="brand-text">SIG Desa Mindahan Kidul</span>
+            </div>
+            
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#home" class="nav-link active">Home</a></li>
+                <li><a href="#peta" class="nav-link">Peta</a></li>
+                <li><a href="#data" class="nav-link">Data</a></li>
+                <li><a href="#tentang" class="nav-link">Tentang</a></li>
+                <li>
+                    <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+                        <i data-feather="moon" class="theme-icon"></i>
+                    </button>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-overlay"></div>
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">Sistem Informasi Geografis<br>Desa Mindahan Kidul</h1>
+                <p class="hero-subtitle">Pemetaan wilayah digital berbasis web untuk Desa Mindahan Kidul, Kecamatan Batealit, Kabupaten Jepara</p>
+                <div class="hero-buttons">
+                    <a href="#peta" class="btn btn-primary">
+                        <i data-feather="map"></i>
+                        <span>Lihat Peta</span>
+                    </a>
+                    <a href="#data" class="btn btn-secondary">
+                        <i data-feather="database"></i>
+                        <span>Lihat Data</span>
+                    </a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <i data-feather="map-pin"></i>
+                        <div class="stat-content">
+                            <span class="stat-number" id="totalFacilities">0</span>
+                            <span class="stat-label">Fasilitas</span>
+                        </div>
+                    </div>
+                    <div class="stat-item">
+                        <i data-feather="layers"></i>
+                        <div class="stat-content">
+                            <span class="stat-number">4</span>
+                            <span class="stat-label">Layer Peta</span>
+                        </div>
+                    </div>
+                    <div class="stat-item">
+                        <i data-feather="download"></i>
+                        <div class="stat-content">
+                            <span class="stat-number">2</span>
+                            <span class="stat-label">Format Export</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Map Section -->
+    <section class="map-section" id="peta">
+        <div class="container-fluid">
+            <div class="section-header">
+                <h2 class="section-title">Peta Interaktif</h2>
+                <p class="section-subtitle">Jelajahi wilayah Desa Mindahan Kidul secara interaktif</p>
+            </div>
+            
+            <div class="map-controls">
+                <div class="control-group">
+                    <h3 class="control-title">
+                        <i data-feather="layers"></i>
+                        <span>Layer Peta</span>
+                    </h3>
+                    <div class="layer-toggles">
+                        <label class="toggle-item">
+                            <input type="checkbox" id="toggleBoundary" checked>
+                            <span class="toggle-label">
+                                <i data-feather="square"></i>
+                                Batas Desa
+                            </span>
+                        </label>
+                        <label class="toggle-item">
+                            <input type="checkbox" id="toggleFacilities" checked>
+                            <span class="toggle-label">
+                                <i data-feather="home"></i>
+                                Fasilitas Umum
+                            </span>
+                        </label>
+                        <label class="toggle-item">
+                            <input type="checkbox" id="toggleRoads" checked>
+                            <span class="toggle-label">
+                                <i data-feather="git-branch"></i>
+                                Jalan
+                            </span>
+                        </label>
+                        <label class="toggle-item">
+                            <input type="checkbox" id="toggleLandUse" checked>
+                            <span class="toggle-label">
+                                <i data-feather="grid"></i>
+                                Penggunaan Lahan
+                            </span>
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="control-group">
+                    <h3 class="control-title">
+                        <i data-feather="settings"></i>
+                        <span>Kontrol</span>
+                    </h3>
+                    <div class="action-buttons">
+                        <button class="btn btn-control" id="myLocationBtn">
+                            <i data-feather="navigation"></i>
+                            <span>Lokasi Saya</span>
+                        </button>
+                        <button class="btn btn-control" id="resetViewBtn">
+                            <i data-feather="refresh-cw"></i>
+                            <span>Reset View</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="map" class="map-container"></div>
+            
+            <div class="map-legend">
+                <h4 class="legend-title">Legenda</h4>
+                <div class="legend-items">
+                    <div class="legend-item">
+                        <span class="legend-color boundary"></span>
+                        <span>Batas Desa</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-color government"></span>
+                        <span>Pemerintahan</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-color education"></span>
+                        <span>Pendidikan</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-color health"></span>
+                        <span>Kesehatan</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-color worship"></span>
+                        <span>Peribadatan</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Data Section -->
+    <section class="data-section" id="data">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Data Fasilitas</h2>
+                <p class="section-subtitle">Informasi lengkap fasilitas umum di Desa Mindahan Kidul</p>
+            </div>
+            
+            <div class="data-controls">
+                <div class="search-box">
+                    <i data-feather="search"></i>
+                    <input type="text" id="searchInput" placeholder="Cari fasilitas...">
+                </div>
+                <div class="export-buttons">
+                    <button class="btn btn-export" id="exportCSV">
+                        <i data-feather="file-text"></i>
+                        <span>Export CSV</span>
+                    </button>
+                    <button class="btn btn-export" id="exportGeoJSON">
+                        <i data-feather="code"></i>
+                        <span>Export GeoJSON</span>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="table-wrapper">
+                <table class="data-table" id="dataTable">
+                    <thead>
+                        <tr>
+                            <th data-sort="no">No</th>
+                            <th data-sort="name">Nama Fasilitas <i data-feather="chevron-down"></i></th>
+                            <th data-sort="category">Kategori <i data-feather="chevron-down"></i></th>
+                            <th data-sort="description">Deskripsi <i data-feather="chevron-down"></i></th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody">
+                        <!-- Data will be populated by JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="table-info">
+                <span id="tableInfo">Menampilkan 0 dari 0 data</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about-section" id="tentang">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Tentang SIG Desa Mindahan Kidul</h2>
+                <p class="section-subtitle">Sistem informasi geografis untuk pembangunan desa yang lebih baik</p>
+            </div>
+            
+            <div class="about-content">
+                <div class="about-card">
+                    <div class="card-icon">
+                        <i data-feather="target"></i>
+                    </div>
+                    <h3 class="card-title">Tujuan</h3>
+                    <p class="card-text">Menyediakan platform digital untuk pemetaan wilayah dan fasilitas umum di Desa Mindahan Kidul, memudahkan akses informasi geografis bagi masyarakat dan pemerintah desa.</p>
+                </div>
+                
+                <div class="about-card">
+                    <div class="card-icon">
+                        <i data-feather="zap"></i>
+                    </div>
+                    <h3 class="card-title">Manfaat</h3>
+                    <p class="card-text">Membantu perencanaan pembangunan desa, memudahkan pencarian lokasi fasilitas umum, mendukung pengambilan keputusan berbasis data spasial, dan meningkatkan transparansi informasi publik.</p>
+                </div>
+                
+                <div class="about-card">
+                    <div class="card-icon">
+                        <i data-feather="users"></i>
+                    </div>
+                    <h3 class="card-title">Pengguna</h3>
+                    <p class="card-text">Aplikasi ini dapat digunakan oleh masyarakat umum, perangkat desa, instansi pemerintah, peneliti, dan pihak-pihak yang membutuhkan informasi geografis Desa Mindahan Kidul.</p>
+                </div>
+            </div>
+            
+            <div class="about-features">
+                <h3 class="features-title">Fitur Utama</h3>
+                <div class="features-grid">
+                    <div class="feature-item">
+                        <i data-feather="map"></i>
+                        <span>Peta Interaktif dengan Leaflet.js</span>
+                    </div>
+                    <div class="feature-item">
+                        <i data-feather="layers"></i>
+                        <span>Multiple Layer Toggle</span>
+                    </div>
+                    <div class="feature-item">
+                        <i data-feather="map-pin"></i>
+                        <span>Marker Interaktif dengan Info</span>
+                    </div>
+                    <div class="feature-item">
+                        <i data-feather="navigation"></i>
+                        <span>Geolocation Support</span>
+                    </div>
+                    <div class="feature-item">
+                        <i data-feather="database"></i>
+                        <span>Data Table dengan Search & Sort</span>
+                    </div>
+                    <div class="feature-item">
+                        <i data-feather="download"></i>
+                        <span>Export CSV & GeoJSON</span>
+                    </div>
+                    <div class="feature-item">
+                        <i data-feather="moon"></i>
+                        <span>Dark/Light Mode</span>
+                    </div>
+                    <div class="feature-item">
+                        <i data-feather="smartphone"></i>
+                        <span>Fully Responsive Design</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <i data-feather="map-pin"></i>
+                    <span>SIG Desa Mindahan Kidul</span>
+                </div>
+                <p class="footer-text">Sistem Informasi Geografis Desa Mindahan Kidul, Kecamatan Batealit, Kabupaten Jepara</p>
+                <p class="footer-copyright">&copy; 2024 SIG Desa Mindahan Kidul. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" 
+            integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" 
+            crossorigin=""></script>
+    
+    <!-- Data JS -->
+    <script src="js/data.js"></script>
+    
+    <!-- App JS -->
+    <script src="js/app.js"></script>
+    
+    <!-- Initialize Feather Icons -->
+    <script>
+        feather.replace();
+    </script>
+</body>
+</html>

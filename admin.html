@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Admin Panel - SIG Desa Mindahan Kidul">
+    <title>Admin Panel - SIG Mindahan Kidul</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Feather Icons -->
+    <script src="https://unpkg.com/feather-icons"></script>
+
+    <!-- Admin CSS -->
+    <link rel="stylesheet" href="admin/admin.css">
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="admin-header">
+        <div class="header-container">
+            <div class="header-brand">
+                <i data-feather="shield" class="brand-icon"></i>
+                <span class="brand-text">Admin Panel</span>
+            </div>
+            <div class="header-actions">
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+                    <i data-feather="moon" class="theme-icon"></i>
+                </button>
+                <a href="index.html" class="btn btn-secondary">
+                    <i data-feather="home"></i>
+                    <span>Public Site</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="admin-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <nav class="sidebar-nav">
+                <button class="nav-item active" data-tab="facilities">
+                    <i data-feather="map-pin"></i>
+                    <span>Fasilitas</span>
+                </button>
+                <button class="nav-item" data-tab="boundary">
+                    <i data-feather="square"></i>
+                    <span>Batas Desa</span>
+                </button>
+                <button class="nav-item" data-tab="roads">
+                    <i data-feather="git-branch"></i>
+                    <span>Jalan</span>
+                </button>
+                <button class="nav-item" data-tab="landuse">
+                    <i data-feather="grid"></i>
+                    <span>Penggunaan Lahan</span>
+                </button>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="admin-content">
+            <!-- Facilities Tab -->
+            <div class="tab-pane active" id="facilities-tab">
+                <div class="page-header">
+                    <h1 class="page-title">Manajemen Fasilitas Umum</h1>
+                    <button class="btn btn-primary" id="addFacilityBtn">
+                        <i data-feather="plus"></i>
+                        <span>Tambah Fasilitas</span>
+                    </button>
+                </div>
+
+                <div class="content-card">
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="admin-table" id="facilitiesTable">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Nama</th>
+                                        <th>Kategori</th>
+                                        <th>Deskripsi</th>
+                                        <th>Koordinat</th>
+                                        <th>Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="facilitiesTableBody">
+                                    <tr>
+                                        <td colspan="6" class="loading-cell">Loading data...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Boundary Tab -->
+            <div class="tab-pane" id="boundary-tab">
+                <div class="page-header">
+                    <h1 class="page-title">Manajemen Batas Desa</h1>
+                    <button class="btn btn-primary" id="editBoundaryBtn">
+                        <i data-feather="edit-2"></i>
+                        <span>Edit Batas</span>
+                    </button>
+                </div>
+
+                <div class="content-card">
+                    <div class="card-body">
+                        <div class="boundary-info">
+                            <p><strong>Total Titik Koordinat:</strong> <span id="boundaryPointsCount">0</span></p>
+                            <div class="boundary-preview" id="boundaryPreview">
+                                <!-- Coordinates will be displayed here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Roads Tab -->
+            <div class="tab-pane" id="roads-tab">
+                <div class="page-header">
+                    <h1 class="page-title">Manajemen Jalan</h1>
+                    <button class="btn btn-primary" id="addRoadBtn">
+                        <i data-feather="plus"></i>
+                        <span>Tambah Jalan</span>
+                    </button>
+                </div>
+
+                <div class="content-card">
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="admin-table" id="roadsTable">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Nama Jalan</th>
+                                        <th>Jumlah Titik</th>
+                                        <th>Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="roadsTableBody">
+                                    <tr>
+                                        <td colspan="4" class="loading-cell">Loading data...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Land Use Tab -->
+            <div class="tab-pane" id="landuse-tab">
+                <div class="page-header">
+                    <h1 class="page-title">Manajemen Penggunaan Lahan</h1>
+                    <button class="btn btn-primary" id="addLanduseBtn">
+                        <i data-feather="plus"></i>
+                        <span>Tambah Area</span>
+                    </button>
+                </div>
+
+                <div class="content-card">
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="admin-table" id="landuseTable">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Nama Area</th>
+                                        <th>Tipe</th>
+                                        <th>Warna</th>
+                                        <th>Jumlah Titik</th>
+                                        <th>Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="landuseTableBody">
+                                    <tr>
+                                        <td colspan="6" class="loading-cell">Loading data...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal for Facility Form -->
+    <div class="modal" id="facilityModal">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 class="modal-title" id="facilityModalTitle">Tambah Fasilitas</h3>
+                    <button type="button" class="modal-close" id="closeFacilityModal" aria-label="Close modal">
+                        <i data-feather="x"></i>
+                    </button>
+                </div>
+                <form id="facilityForm">
+                    <div class="modal-body">
+                        <input type="hidden" id="facilityId">
+
+                        <div class="form-group">
+                            <label for="facilityName">Nama Fasilitas *</label>
+                            <input type="text" id="facilityName" class="form-control" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="facilityCategory">Kategori *</label>
+                            <select id="facilityCategory" class="form-control" required>
+                                <option value="">Pilih Kategori</option>
+                                <option value="Pemerintahan">Pemerintahan</option>
+                                <option value="Pendidikan">Pendidikan</option>
+                                <option value="Kesehatan">Kesehatan</option>
+                                <option value="Peribadatan">Peribadatan</option>
+                                <option value="Olahraga">Olahraga</option>
+                                <option value="Ekonomi">Ekonomi</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="facilityDescription">Deskripsi *</label>
+                            <textarea id="facilityDescription" class="form-control" rows="3" required></textarea>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="facilityLat">Latitude *</label>
+                                <input type="number" id="facilityLat" class="form-control" step="0.00000001" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="facilityLng">Longitude *</label>
+                                <input type="number" id="facilityLng" class="form-control" step="0.00000001" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="facilityIcon">Icon (Feather Icons) *</label>
+                            <input type="text" id="facilityIcon" class="form-control"
+                                placeholder="e.g., map-pin, home, book" required>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" id="cancelFacility">Batal</button>
+                        <button type="submit" class="btn btn-primary">Simpan</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification -->
+    <div class="notification" id="notification">
+        <i data-feather="check-circle" class="notif-icon"></i>
+        <span class="notif-message"></span>
+    </div>
+
+    <!-- Admin JS -->
+    <script src="admin/admin.js"></script>
+
+    <!-- Initialize Feather Icons -->
+    <script>
+        feather.replace();
+    </script>
+</body>
+
+</html>
